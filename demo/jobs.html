@@ -8,12 +8,13 @@
 :root { --bg:#0A0C12; --panel:#10141D; --line:#232A3A; --text:#F1EDE4; --muted:#8D95A8; --ai:#FFB020; --human:#63E2A7; --bls:#7CC4FF; --bad:#FF5C5C; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
-.wrap { max-width:760px; margin:0 auto; padding:14px 14px 18px; }
-h1 { font-size:19px; margin:0 0 2px; letter-spacing:-.01em; }
+.wrap { max-width:760px; margin:0 auto; padding:8px 12px 8px; }
+h1 { font-size:16px; margin:0 0 6px; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .sub { color:var(--muted); font-size:13px; margin:0 0 10px; }
 .pick { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
 .pick label { color:var(--muted); font-size:13px; }
-.pick select { flex:1 1 200px; background:var(--panel); color:var(--text); border:1px solid var(--ai); border-radius:9px; padding:8px 10px; font:600 15px system-ui; }
+.pick select { flex:1 1 140px; min-width:0; background:var(--panel); color:var(--text); border:1px solid var(--ai); border-radius:9px; padding:6px 10px; font:600 15px system-ui; }
+.pick .btn { padding:7px 12px; }
 svg { width:100%; height:auto; display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; touch-action:none; user-select:none; margin-top:6px; }
 .grid { stroke:var(--line); stroke-width:1; }
 .axis { fill:var(--muted); font-size:11px; font-family:ui-monospace,Menlo,monospace; }
@@ -21,33 +22,34 @@ svg { width:100%; height:auto; display:block; background:var(--panel); border:1p
 .handle.pin { fill:#0A0C12; stroke:var(--ai); cursor:default; }
 .hit { fill:transparent; cursor:ns-resize; }
 .lab { font-size:12px; font-weight:700; }
-.row { display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
-.row label { font-size:13px; color:var(--muted); flex:1 1 230px; }
+.row { display:flex; align-items:center; gap:10px; margin-top:6px; }
+.row label { font-size:13px; color:var(--muted); white-space:nowrap; }
+.row .hint { font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:0 1 auto; }
 .row label b { color:var(--text); }
-input[type=range] { flex:1 1 180px; accent-color:var(--ai); }
-.tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
-.tile { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
-.tile .k { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
-.tile .v { font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; }
-.verdict { margin-top:10px; padding:9px 12px; border-radius:10px; background:var(--panel); border:1px solid var(--line); font-weight:600; min-height:42px; }
+input[type=range] { flex:1 1 120px; min-width:90px; accent-color:var(--ai); margin:0; }
+.tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:6px; }
+.tile { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:4px 10px; display:flex; align-items:baseline; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+.tile .k { color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.05em; }
+.tile .v { font-size:17px; font-weight:800; font-variant-numeric:tabular-nums; }
+.verdict { margin-top:6px; padding:6px 12px; border-radius:10px; background:var(--panel); border:1px solid var(--line); font-weight:600; font-size:14px; line-height:1.3; height:50px; display:flex; align-items:center; overflow:hidden; }
 .verdict.match { border-color:var(--bls); box-shadow:0 0 0 3px #7CC4FF33; }
-.actions { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; align-items:center; }
-.btn { background:var(--ai); color:#1A1204; border:0; border-radius:9px; padding:9px 14px; font:700 14px system-ui; cursor:pointer; }
+.actions { display:flex; gap:8px; margin-top:6px; flex-wrap:wrap; align-items:center; }
+.btn { background:var(--ai); color:#1A1204; border:0; border-radius:9px; padding:7px 14px; font:700 14px system-ui; cursor:pointer; }
 .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
 .copybox { flex:1 1 100%; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px; font:12px ui-monospace,monospace; }
-.foot { color:var(--muted); font-size:11px; margin-top:10px; font-family:ui-monospace,Menlo,monospace; }
-@media (max-width:520px){ .tile .v{font-size:16px;} h1{font-size:17px;} }
+.foot { color:var(--muted); font-size:10px; font-family:ui-monospace,Menlo,monospace; margin-left:auto; text-align:right; }
+@media (max-width:560px){ .tile .v{font-size:15px;} h1{font-size:14.5px;} .row .hint, .foot, .pick label, #rand span { display:none; } .verdict { font-size:13px; height:58px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Drag the orange line. Watch what happens to the humans.</h1>
-  <p class="sub">Orange is the share of the job AI handles (your call). Green is how many people the job still needs (100 = today). Blue diamond is the official US projection for 2035.</p>
-  <div class="pick"><label for="jobs">Pick a job</label><select id="jobs"></select><button class="btn ghost" id="rand">🎲 Surprise me</button></div>
+  <h1>Drag the orange dots. Watch the humans.</h1>
+  <div class="pick"><label for="jobs">Pick a job</label><select id="jobs"></select><button class="btn ghost" id="rand">🎲<span> Surprise me</span></button></div>
   <svg id="chart" viewBox="0 0 720 360" aria-label="Interactive chart"></svg>
   <div class="row">
-    <label for="app">Appetite: if this work got almost free, the world would want <b id="appv">4x</b> as much of it</label>
+    <label for="app">Appetite <b id="appv">4x</b></label>
     <input id="app" type="range" min="1" max="15" step="0.5" value="4">
+    <span class="hint">how much more the world buys if this work gets nearly free</span>
   </div>
   <div class="tiles">
     <div class="tile"><div class="k">AI handles by 2045</div><div class="v" id="t1"></div></div>
@@ -57,15 +59,15 @@ input[type=range] { flex:1 1 180px; accent-color:var(--ai); }
   <div class="verdict" id="verdict"></div>
   <div class="actions">
     <button class="btn" id="share">Copy my forecast</button>
-    <button class="btn ghost" id="reset">Reset this job</button>
+    <button class="btn ghost" id="reset">Reset</button>
+    <div class="foot">orange start: Microsoft AI score · ◆ BLS forecast 2035<br>green: toy model, 100 = today</div>
   </div>
-  <div class="foot">start point: Microsoft AI applicability score · diamond: BLS projections 2025-35 · the green line is a toy model, the formula is in the post</div>
 </div>
 <script>
 /*DATA*/
 const $ = s => document.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
-const NARROW = window.innerWidth < 560, W = NARROW ? 420 : 720, H = NARROW ? 330 : 360, L = NARROW ? 38 : 46, R = NARROW ? 34 : 46, T = 30, B = 30;
+const NARROW = window.innerWidth < 560, W = NARROW ? 420 : 720, H = NARROW ? Math.round(420 * 200 / (window.innerWidth - 26)) : 236, L = NARROW ? 38 : 46, R = NARROW ? 34 : 46, T = 30, B = 30;
 const Y0 = 2025, Y1 = 2045, HY = [2030, 2035, 2040, 2045];
 const x = y => L + (y - Y0) / (Y1 - Y0) * (W - L - R);
 const yc = c => T + (1 - c) * (H - T - B);
@@ -90,8 +92,8 @@ function el(tag, attrs, text) { const e = document.createElementNS(NS, tag); for
 
 function draw() {
   const svg = $('#chart'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.textContent = '';
-  svg.append(el('text', { class: 'lab', x: L, y: 18, fill: '#FFB020' }, '● AI share of the job'));
-  svg.append(el('text', { class: 'lab', x: W - R, y: 18, fill: '#63E2A7', 'text-anchor': 'end' }, 'humans needed ●'));
+  svg.append(el('text', { class: 'lab', x: L, y: 18, fill: '#FFB020' }, NARROW ? '● AI share of job' : '● share of the job AI handles'));
+  svg.append(el('text', { class: 'lab', x: W - R, y: 18, fill: '#63E2A7', 'text-anchor': 'end' }, NARROW ? 'people needed ●' : 'people still needed ●'));
   for (let g = 0; g <= 4; g++) {
     const yy = T + g / 4 * (H - T - B);
     svg.append(el('line', { class: 'grid', x1: L, x2: W - R, y1: yy, y2: yy }));
@@ -108,7 +110,7 @@ function draw() {
   const bls = 100 + JOBS[job].bls, bx = x(2035), by = yi(bls);
   const at35 = humans(cAt(2035)), match = Math.abs(at35 - bls) <= 1.5;
   svg.append(el('path', { d: `M${bx},${by - 9} L${bx + 9},${by} L${bx},${by + 9} L${bx - 9},${by} Z`, fill: match ? '#7CC4FF' : '#10141D', stroke: '#7CC4FF', 'stroke-width': 2.5 }));
-  svg.append(el('text', { class: 'lab', x: bx + 14, y: by - 8, fill: '#7CC4FF' }, `BLS ${JOBS[job].bls > 0 ? '+' : ''}${JOBS[job].bls}%`));
+  svg.append(el('text', { class: 'lab', x: bx + 14, y: by - 10, fill: '#7CC4FF' }, `BLS ${JOBS[job].bls > 0 ? '+' : ''}${JOBS[job].bls}%`));
   svg.append(el('circle', { class: 'handle pin', cx: x(Y0), cy: yc(JOBS[job].score), r: 7 }));
   svg.append(el('text', { class: 'lab', x: x(Y0) + 12, y: yc(JOBS[job].score) + 18, fill: '#FFB020' }, `start: Microsoft score ${JOBS[job].score.toFixed(2)}`));
   HY.forEach((y, k) => {
@@ -127,11 +129,11 @@ function readout(years, hs, at35, bls, match) {
   $('#t3').textContent = Math.round(end) + ' / 100';
   let v;
   if (match) v = `◆ Your line passes through the BLS diamond. You and the Bureau agree on 2035.`;
-  else if (hs[pk] > 110 && end < hs[pk] - 15) v = `A boom, then a cliff: more ${j.plural} until ${Math.floor(years[pk])}, then the market stops growing and the AI doesn't.`;
+  else if (hs[pk] > 110 && end < hs[pk] - 15) v = `A boom, then a cliff: more jobs until ${Math.floor(years[pk])}, then the market stops growing and the AI doesn't.`;
   else if (end >= 120) v = `Boom. The work got cheaper, the world ordered more, and it still needs people for the last ${Math.round((1 - cEnd) * 100)}%.`;
   else if (end >= 95) v = `Steady. The job changes a lot more than the headcount does.`;
   else if (end >= 60) v = `Shrinking. What's left is the ${Math.round((1 - cEnd) * 100)}% AI can't do, so that's the part worth being good at.`;
-  else v = `Rough. ${Math.round(100 - end)} of every 100 ${j.plural} gone, unless the world's appetite is bigger than you set it.`;
+  else v = `Rough. ${Math.round(100 - end)} of every 100 jobs gone, unless the world's appetite is bigger than you set it.`;
   const ve = $('#verdict'); ve.textContent = v; ve.classList.toggle('match', match);
   $('#appv').textContent = (S % 1 ? S.toFixed(1) : S) + 'x';
   shareText = `My forecast for ${j.plural}: AI handles ${Math.round(cEnd * 100)}% of the job by 2045, appetite ${S}x. Humans ${hs[pk] > 101 ? `peak in ${Math.floor(years[pk])} at ${Math.round(hs[pk])}` : 'never go above today'} and end at ${Math.round(end)} per 100 today. (BLS says ${j.bls > 0 ? '+' : ''}${j.bls}% by 2035, I get ${Math.round(at35 - 100) >= 0 ? '+' : ''}${Math.round(at35 - 100)}%.)`;
@@ -161,7 +163,7 @@ $('#app').addEventListener('input', e => { S = +e.target.value; state[job].S = S
 $('#reset').onclick = () => { state[job] = { h: HY.map((_, k) => Math.min(0.97, JOBS[job].score + 0.1 * (k + 1))), S: 4 }; pick(job); };
 $('#share').onclick = () => {
   const btn = $('#share');
-  const manual = () => { let i = $('.copybox'); if (!i) { i = document.createElement('input'); i.className = 'copybox'; i.readOnly = true; btn.parentNode.append(i); } i.value = shareText; i.select(); btn.textContent = 'Select the text and copy it'; };
+  const manual = () => { let i = $('.copybox'); if (!i) { i = document.createElement('input'); i.className = 'copybox'; i.readOnly = true; btn.parentNode.append(i); } i.value = shareText; i.select(); btn.textContent = 'Select and copy'; };
   if (!navigator.clipboard) return manual();
   navigator.clipboard.writeText(shareText).then(() => { btn.textContent = 'Copied. Paste it in the comments'; setTimeout(() => btn.textContent = 'Copy my forecast', 2500); }, manual);
 };

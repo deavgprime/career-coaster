@@ -19,6 +19,8 @@ Data and two small interactive charts for a post about AI scores, job forecasts 
 python3 demo/build.py
 ```
 
+Live: [drag the AI line](https://codepen.io/deavgprime/pen/ZYKdKqj) and [draw it yourself](https://codepen.io/deavgprime/pen/WbjqjaZ) on CodePen.
+
 Then open `demo/dist/jobs.html` or `demo/dist/draw.html`. No dependencies, no network calls.
 
 ## The model
