@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw the past, then draw 2075</title>
+<style>
+:root { --bg:#0A0C12; --panel:#10141D; --line:#232A3A; --text:#F1EDE4; --muted:#8D95A8; --you:#FFB020; --real:#63E2A7; --un:#7CC4FF; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+.wrap { max-width:760px; margin:0 auto; padding:14px 14px 18px; }
+.step { color:var(--muted); font:12px ui-monospace,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; }
+h1 { font-size:19px; margin:2px 0 2px; letter-spacing:-.01em; }
+.sub { color:var(--muted); font-size:13px; margin:0 0 8px; min-height:19px; }
+svg { width:100%; height:auto; display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; touch-action:none; user-select:none; cursor:crosshair; }
+.grid { stroke:var(--line); stroke-width:1; }
+.axis { fill:var(--muted); font-size:11px; font-family:ui-monospace,Menlo,monospace; }
+.lab { font-size:12px; font-weight:700; }
+.msg { margin-top:10px; padding:9px 12px; border-radius:10px; background:var(--panel); border:1px solid var(--line); font-weight:600; min-height:42px; }
+.actions { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; align-items:center; }
+.btn { background:var(--you); color:#1A1204; border:0; border-radius:9px; padding:9px 14px; font:700 14px system-ui; cursor:pointer; }
+.btn[disabled] { opacity:.35; cursor:not-allowed; }
+.btn.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+.copybox { flex:1 1 100%; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px; font:12px ui-monospace,monospace; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; }
+.card table { width:100%; border-collapse:collapse; font-size:14px; }
+.card td { padding:7px 4px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+.card td:nth-child(n+2) { text-align:right; }
+.card th { text-align:right; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; padding:4px; }
+.card th:first-child { text-align:left; }
+.foot { color:var(--muted); font-size:11px; margin-top:10px; font-family:ui-monospace,Menlo,monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="game">
+    <div class="step" id="step"></div>
+    <h1 id="q"></h1>
+    <p class="sub" id="sub"></p>
+    <svg id="chart" viewBox="0 0 720 340" aria-label="Drawing chart"></svg>
+    <div class="msg" id="msg"></div>
+    <div class="actions">
+      <button class="btn" id="go" disabled>Show me</button>
+      <button class="btn ghost" id="clear">Clear my line</button>
+    </div>
+  </div>
+  <div id="end" hidden>
+    <div class="step">Your 2075</div>
+    <h1>Here's the world you drew.</h1>
+    <p class="sub">Nobody can mark this one. Come back in 50 years.</p>
+    <div class="card"><table id="sum"></table></div>
+    <div class="actions">
+      <button class="btn" id="share">Copy my 2075</button>
+      <button class="btn ghost" id="again">Start over</button>
+    </div>
+  </div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+/*DATA*/
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const NARROW = window.innerWidth < 560, W = NARROW ? 420 : 720, H = NARROW ? 330 : 340, L = NARROW ? 44 : 52, R = 18, T = 16, B = 30, END = 2075;
+const svg = $('#chart');
+let r = 0, phase = 0, guess = {}, revealT = 1, results = [];
+
+const S = () => SERIES[r];
+const real = () => new Map(S().data);
+const first = () => S().data[0][0];
+const last = () => S().data[S().data.length - 1][0];
+const dom = () => phase === 0 ? [first(), last()] : [first(), END];
+const drawFrom = () => phase === 0 ? first() : last();
+const drawTo = () => phase === 0 ? last() : END;
+const x = y => { const [a, b] = dom(); return L + (y - a) / (b - a) * (W - L - R); };
+const yv = v => T + (1 - (v - S().min) / (S().max - S().min)) * (H - T - B);
+const fmt = v => S().fmt === 'int' ? Math.round(v).toLocaleString('en-US') : (+v).toFixed(1);
+function el(tag, attrs, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+const line = (pts, color, w, dash) => el('polyline', { points: pts.map(([a, b]) => `${x(a).toFixed(1)},${yv(b).toFixed(1)}`).join(' '), fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', ...(dash ? { 'stroke-dasharray': dash } : {}) });
+
+function complete() { for (let y = drawFrom() + 1; y <= drawTo(); y++) if (guess[y] == null) return false; return true; }
+
+function draw() {
+  const s = S(), [a, b] = dom();
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.textContent = '';
+  for (let g = 0; g <= 4; g++) {
+    const v = s.max - g / 4 * (s.max - s.min), yy = yv(v);
+    svg.append(el('line', { class: 'grid', x1: L, x2: W - R, y1: yy, y2: yy }));
+    svg.append(el('text', { class: 'axis', x: L - 6, y: yy + 4, 'text-anchor': 'end' }, fmt(v)));
+  }
+  const stepY = b - a > 60 ? 20 : b - a > 30 ? 10 : b - a > 16 ? 5 : 2;
+  for (let y = Math.ceil(a / stepY) * stepY; y <= b; y += stepY) svg.append(el('text', { class: 'axis', x: x(y), y: H - 9, 'text-anchor': 'middle' }, y));
+  svg.append(el('rect', { x: x(drawFrom()), y: T, width: x(drawTo()) - x(drawFrom()), height: H - T - B, fill: '#FFB020', opacity: complete() ? 0 : .05 }));
+  const rm = real();
+  if (phase === 1) svg.append(line(s.data, '#63E2A7', 3.5));
+  else if (revealed) {
+    const n = Math.max(2, Math.ceil(s.data.length * revealT));
+    svg.append(line(s.data.slice(0, n), '#63E2A7', 3.5));
+  }
+  if (phase === 1 && revealed && s.un) svg.append(line([[last(), rm.get(last())], ...s.un.slice(0, Math.max(1, Math.ceil(s.un.length * revealT)))], '#7CC4FF', 3, '6 5'));
+  const g = [[drawFrom(), rm.get(drawFrom())]];
+  for (let y = drawFrom() + 1; y <= drawTo(); y++) { if (guess[y] == null) break; g.push([y, guess[y]]); }
+  if (g.length > 1) svg.append(line(g, '#FFB020', 3.5, revealed ? '2 7' : null));
+  const sx = x(drawFrom()), sy = yv(rm.get(drawFrom()));
+  svg.append(el('circle', { cx: sx, cy: sy, r: 7, fill: '#0A0C12', stroke: phase ? '#63E2A7' : '#FFB020', 'stroke-width': 3 }));
+  svg.append(el('text', { class: 'lab', x: sx + (phase ? -10 : 12), y: sy - 12, fill: '#F1EDE4', 'text-anchor': phase ? 'end' : 'start' }, `${drawFrom()}: ${fmt(rm.get(drawFrom()))}${s.unit}`));
+  if (g.length === 1) svg.append(el('text', { class: 'lab', x: sx + 16, y: sy + 26, fill: '#FFB020' }, 'start here, drag right →'));
+}
+
+let revealed = false, down = false, lastY = null;
+function setup() {
+  const s = S();
+  guess = {}; revealed = false; revealT = 1; $('#clear').disabled = false;
+  $('#step').textContent = `Round ${r + 1} of ${SERIES.length} · ${phase === 0 ? 'the past' : 'the next 50 years'}`;
+  $('#q').textContent = phase === 0 ? s.q : `Now keep going. ${s.short}, out to 2075?`;
+  $('#sub').textContent = phase === 0 ? `${s.what}. Draw from ${first()} to ${last()}.` : `Green is what happened. Orange is yours.`;
+  $('#msg').textContent = phase === 0 ? 'Drag across the chart to draw your guess. No peeking, the data stays hidden until you finish.' : (s.un ? 'Draw your forecast. The UN has one too, and I\'ll show it after.' : 'Draw your forecast. Nobody official publishes this one, so yours is as good as any.');
+  $('#go').disabled = true; $('#go').textContent = phase === 0 ? 'Show me' : (s.un ? 'Show me the UN line' : 'Lock it in');
+  $('#foot').textContent = 'data: ' + s.src;
+  draw();
+}
+
+function paint(e) {
+  if (revealed) return;
+  const b = svg.getBoundingClientRect();
+  const px = (e.clientX - b.left) / b.width * W, py = (e.clientY - b.top) / b.height * H;
+  const [a, z] = dom();
+  let yr = Math.round(a + (px - L) / (W - L - R) * (z - a));
+  if (yr < drawFrom() - 1) return;
+  yr = Math.max(drawFrom() + 1, Math.min(drawTo(), yr));
+  const s = S(), v = Math.max(s.min, Math.min(s.max, s.max - (py - T) / (H - T - B) * (s.max - s.min)));
+  let from = lastY;
+  if (from == null) { from = drawFrom(); guess[from] = real().get(from); for (let y = yr - 1; y > from; y--) if (guess[y] != null) { from = y; break; } }
+  const lo = Math.min(from, yr), hi = Math.max(from, yr), v0 = guess[from] ?? v;
+  for (let y = lo; y <= hi; y++) { if (y <= drawFrom()) continue; const t = hi === lo ? 1 : (y - from) / (yr - from); guess[y] = v0 + (v - v0) * t; }
+  lastY = yr;
+  $('#go').disabled = !complete();
+  if (complete()) $('#msg').textContent = 'Happy with it? You can still redraw any part.';
+  draw();
+}
+svg.addEventListener('pointerdown', e => { down = true; lastY = null; svg.setPointerCapture(e.pointerId); paint(e); e.preventDefault(); });
+svg.addEventListener('pointermove', e => { if (down) paint(e); });
+['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, () => { down = false; lastY = null; }));
+
+function animate(done) { const t0 = performance.now(); (function f(t) { revealT = Math.min(1, (t - t0) / 900); draw(); revealT < 1 ? requestAnimationFrame(f) : done && done(); })(t0); }
+
+$('#go').onclick = () => {
+  const s = S(), rm = real(), go = $('#go');
+  if (!revealed) {
+    revealed = true;
+    if (phase === 0) {
+      let err = 0, n = 0; for (const [y, v] of s.data) if (y > first()) { err += Math.abs(guess[y] - v); n++; }
+      err /= n;
+      const endGap = guess[last()] - rm.get(last()), rel = err / s.tol;
+      const grade = rel < 0.1 ? 'Suspiciously good.' : rel < 0.25 ? 'Close.' : rel < 0.5 ? 'Not bad, but the world surprised you.' : 'Way off. This one fools people.';
+      $('#msg').textContent = `${grade} Off by ${fmt(err)}${s.unit} on average. You ended ${fmt(Math.abs(endGap))}${s.unit} too ${endGap > 0 ? 'high' : 'low'}; the real ${last()} value is ${fmt(rm.get(last()))}${s.unit}. ${s.twist}`;
+      results[r] = { err, rel };
+      go.textContent = 'Now draw the future →'; $('#clear').disabled = true;
+      animate();
+    } else {
+      const mine = guess[END];
+      results[r].y2075 = mine;
+      $('#clear').disabled = true;
+      if (s.un) {
+        const un = s.un[s.un.length - 1][1], d = mine - un;
+        $('#msg').textContent = `You say ${fmt(mine)}${s.unit} in 2075. The UN's middle scenario says ${fmt(un)}${s.unit}. ${Math.abs(d) < 1 ? 'You could work there.' : d > 0 ? 'You are the optimist in this room.' : 'The UN is more cheerful than you, which is not a sentence I expected to write.'}`;
+        animate();
+      } else { $('#msg').textContent = `Locked in: ${fmt(mine)}${s.unit} in 2075. ${s.future}`; draw(); }
+      go.textContent = r < SERIES.length - 1 ? 'Next round →' : 'See my 2075 →';
+    }
+    return;
+  }
+  if (phase === 0) { phase = 1; setup(); }
+  else if (r < SERIES.length - 1) { r++; phase = 0; setup(); }
+  else finish();
+};
+$('#clear').onclick = () => { if (!revealed) { guess = {}; $('#go').disabled = true; draw(); } };
+
+let shareText = '';
+function finish() {
+  $('#game').hidden = true; $('#end').hidden = false; $('#foot').textContent = 'data: Our World in Data (UN WPP 2024, World Bank PIP, Penn World Table, World Happiness Report)';
+  const rows = SERIES.map((s, i) => { r = i; const d = s.data[s.data.length - 1]; return `<tr><td>${s.short}</td><td>${fmt(d[1])}${s.unit}</td><td><b>${fmt(results[i].y2075)}${s.unit}</b></td></tr>`; });
+  $('#sum').innerHTML = '<tr><th>Measure</th><th>Latest</th><th>Your 2075</th></tr>' + rows.join('');
+  shareText = 'My 2075: ' + SERIES.map((s, i) => { r = i; return `${s.short.toLowerCase()} ${fmt(results[i].y2075)}${s.unit}`; }).join(', ') + '.';
+}
+$('#share').onclick = () => {
+  const btn = $('#share');
+  const manual = () => { let i = $('.copybox'); if (!i) { i = document.createElement('input'); i.className = 'copybox'; i.readOnly = true; btn.parentNode.append(i); } i.value = shareText; i.select(); btn.textContent = 'Select the text and copy it'; };
+  if (!navigator.clipboard) return manual();
+  navigator.clipboard.writeText(shareText).then(() => { btn.textContent = 'Copied. Paste it in the comments'; setTimeout(() => btn.textContent = 'Copy my 2075', 2500); }, manual);
+};
+$('#again').onclick = () => { r = 0; phase = 0; results = []; $('#game').hidden = false; $('#end').hidden = true; setup(); };
+setup();
+</script>
+</body>
+</html>

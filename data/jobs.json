@@ -1,0 +1,514 @@
+[
+ {
+  "name": "Software developers",
+  "plural": "software developers",
+  "group": "Tech",
+  "soc": "15-1252",
+  "score": 0.2782,
+  "bls": 10.2
+ },
+ {
+  "name": "Computer programmers",
+  "plural": "computer programmers",
+  "group": "Tech",
+  "soc": "15-1251",
+  "score": 0.31,
+  "bls": -7.3
+ },
+ {
+  "name": "Data scientists",
+  "plural": "data scientists",
+  "group": "Tech",
+  "soc": "15-2051",
+  "score": 0.3572,
+  "bls": 34.6
+ },
+ {
+  "name": "Web developers",
+  "plural": "web developers",
+  "group": "Tech",
+  "soc": "15-1254",
+  "score": 0.3531,
+  "bls": 3.8
+ },
+ {
+  "name": "Information security analysts",
+  "plural": "information security analysts",
+  "group": "Tech",
+  "soc": "15-1212",
+  "score": 0.222,
+  "bls": 21.0
+ },
+ {
+  "name": "IT support specialists",
+  "plural": "IT support specialists",
+  "group": "Tech",
+  "soc": "15-1232",
+  "score": 0.3339,
+  "bls": -3.5
+ },
+ {
+  "name": "Network and system admins",
+  "plural": "network and system admins",
+  "group": "Tech",
+  "soc": "15-1244",
+  "score": 0.2525,
+  "bls": -4.1
+ },
+ {
+  "name": "Statisticians",
+  "plural": "statisticians",
+  "group": "Tech",
+  "soc": "15-2041",
+  "score": 0.315,
+  "bls": 11.0
+ },
+ {
+  "name": "Accountants and auditors",
+  "plural": "accountants and auditors",
+  "group": "Business and finance",
+  "soc": "13-2011",
+  "score": 0.1946,
+  "bls": 5.0
+ },
+ {
+  "name": "Management analysts",
+  "plural": "management analysts",
+  "group": "Business and finance",
+  "soc": "13-1111",
+  "score": 0.3529,
+  "bls": 10.1
+ },
+ {
+  "name": "Financial analysts",
+  "plural": "financial analysts",
+  "group": "Business and finance",
+  "soc": "13-2051",
+  "score": 0.2784,
+  "bls": 7.2
+ },
+ {
+  "name": "Personal financial advisors",
+  "plural": "personal financial advisors",
+  "group": "Business and finance",
+  "soc": "13-2052",
+  "score": 0.3552,
+  "bls": 1.4
+ },
+ {
+  "name": "HR specialists",
+  "plural": "HR specialists",
+  "group": "Business and finance",
+  "soc": "13-1071",
+  "score": 0.2007,
+  "bls": 6.4
+ },
+ {
+  "name": "Marketing managers",
+  "plural": "marketing managers",
+  "group": "Business and finance",
+  "soc": "11-2021",
+  "score": 0.1892,
+  "bls": 6.9
+ },
+ {
+  "name": "Project managers",
+  "plural": "project managers",
+  "group": "Business and finance",
+  "soc": "13-1082",
+  "score": 0.1824,
+  "bls": 6.7
+ },
+ {
+  "name": "Economists",
+  "plural": "economists",
+  "group": "Business and finance",
+  "soc": "19-3011",
+  "score": 0.3277,
+  "bls": 4.7
+ },
+ {
+  "name": "Real estate agents",
+  "plural": "real estate agents",
+  "group": "Business and finance",
+  "soc": "41-9022",
+  "score": 0.2648,
+  "bls": 1.7
+ },
+ {
+  "name": "Customer service reps",
+  "plural": "customer service reps",
+  "group": "Office and sales",
+  "soc": "43-4051",
+  "score": 0.4078,
+  "bls": -5.3
+ },
+ {
+  "name": "Bank tellers",
+  "plural": "bank tellers",
+  "group": "Office and sales",
+  "soc": "43-3071",
+  "score": 0.2498,
+  "bls": -13.2
+ },
+ {
+  "name": "Secretaries and admin assistants",
+  "plural": "secretaries and admin assistants",
+  "group": "Office and sales",
+  "soc": "43-6014",
+  "score": 0.2565,
+  "bls": -6.0
+ },
+ {
+  "name": "Data entry keyers",
+  "plural": "data entry keyers",
+  "group": "Office and sales",
+  "soc": "43-9021",
+  "score": 0.315,
+  "bls": -25.5
+ },
+ {
+  "name": "Telemarketers",
+  "plural": "telemarketers",
+  "group": "Office and sales",
+  "soc": "41-9041",
+  "score": 0.4045,
+  "bls": -21.4
+ },
+ {
+  "name": "Retail salespeople",
+  "plural": "retail salespeople",
+  "group": "Office and sales",
+  "soc": "41-2031",
+  "score": 0.2987,
+  "bls": -0.3
+ },
+ {
+  "name": "Cashiers",
+  "plural": "cashiers",
+  "group": "Office and sales",
+  "soc": "41-2011",
+  "score": 0.2978,
+  "bls": -6.5
+ },
+ {
+  "name": "Lawyers",
+  "plural": "lawyers",
+  "group": "Law, teaching and care",
+  "soc": "23-1011",
+  "score": 0.1803,
+  "bls": 4.7
+ },
+ {
+  "name": "Paralegals",
+  "plural": "paralegals",
+  "group": "Law, teaching and care",
+  "soc": "23-2011",
+  "score": 0.0571,
+  "bls": -0.3
+ },
+ {
+  "name": "Elementary school teachers",
+  "plural": "elementary school teachers",
+  "group": "Law, teaching and care",
+  "soc": "25-2021",
+  "score": 0.1888,
+  "bls": -0.4
+ },
+ {
+  "name": "Librarians",
+  "plural": "librarians",
+  "group": "Law, teaching and care",
+  "soc": "25-4022",
+  "score": 0.2543,
+  "bls": 2.6
+ },
+ {
+  "name": "Social workers",
+  "plural": "social workers",
+  "group": "Law, teaching and care",
+  "soc": "21-1021",
+  "score": 0.3337,
+  "bls": 4.4
+ },
+ {
+  "name": "Psychologists",
+  "plural": "psychologists",
+  "group": "Law, teaching and care",
+  "soc": "19-3033",
+  "score": 0.2114,
+  "bls": 11.7
+ },
+ {
+  "name": "Childcare workers",
+  "plural": "childcare workers",
+  "group": "Law, teaching and care",
+  "soc": "39-9011",
+  "score": 0.1604,
+  "bls": -2.0
+ },
+ {
+  "name": "Registered nurses",
+  "plural": "registered nurses",
+  "group": "Health",
+  "soc": "29-1141",
+  "score": 0.1218,
+  "bls": 5.6
+ },
+ {
+  "name": "Nurse practitioners",
+  "plural": "nurse practitioners",
+  "group": "Health",
+  "soc": "29-1171",
+  "score": 0.1427,
+  "bls": 41.0
+ },
+ {
+  "name": "Family doctors",
+  "plural": "family doctors",
+  "group": "Health",
+  "soc": "29-1215",
+  "score": 0.1654,
+  "bls": 3.3
+ },
+ {
+  "name": "Radiologists",
+  "plural": "radiologists",
+  "group": "Health",
+  "soc": "29-1224",
+  "score": 0.1416,
+  "bls": 3.4
+ },
+ {
+  "name": "Dentists",
+  "plural": "dentists",
+  "group": "Health",
+  "soc": "29-1021",
+  "score": 0.0456,
+  "bls": 5.7
+ },
+ {
+  "name": "Pharmacists",
+  "plural": "pharmacists",
+  "group": "Health",
+  "soc": "29-1051",
+  "score": 0.2783,
+  "bls": 5.2
+ },
+ {
+  "name": "Veterinarians",
+  "plural": "veterinarians",
+  "group": "Health",
+  "soc": "29-1131",
+  "score": 0.1554,
+  "bls": 9.4
+ },
+ {
+  "name": "Home health aides",
+  "plural": "home health aides",
+  "group": "Health",
+  "soc": "31-1120",
+  "score": 0.0508,
+  "bls": 18.1
+ },
+ {
+  "name": "Interpreters and translators",
+  "plural": "interpreters and translators",
+  "group": "Words, art and media",
+  "soc": "27-3091",
+  "score": 0.4922,
+  "bls": 2.0
+ },
+ {
+  "name": "Writers and authors",
+  "plural": "writers and authors",
+  "group": "Words, art and media",
+  "soc": "27-3043",
+  "score": 0.4543,
+  "bls": -0.3
+ },
+ {
+  "name": "Editors",
+  "plural": "editors",
+  "group": "Words, art and media",
+  "soc": "27-3041",
+  "score": 0.3675,
+  "bls": -1.1
+ },
+ {
+  "name": "Technical writers",
+  "plural": "technical writers",
+  "group": "Words, art and media",
+  "soc": "27-3042",
+  "score": 0.373,
+  "bls": 0.8
+ },
+ {
+  "name": "Journalists",
+  "plural": "journalists",
+  "group": "Words, art and media",
+  "soc": "27-3023",
+  "score": 0.3827,
+  "bls": -5.9
+ },
+ {
+  "name": "Graphic designers",
+  "plural": "graphic designers",
+  "group": "Words, art and media",
+  "soc": "27-1024",
+  "score": 0.2282,
+  "bls": -1.7
+ },
+ {
+  "name": "Photographers",
+  "plural": "photographers",
+  "group": "Words, art and media",
+  "soc": "27-4021",
+  "score": 0.2463,
+  "bls": -0.7
+ },
+ {
+  "name": "Musicians and singers",
+  "plural": "musicians and singers",
+  "group": "Words, art and media",
+  "soc": "27-2042",
+  "score": 0.085,
+  "bls": 0.3
+ },
+ {
+  "name": "Actors",
+  "plural": "actors",
+  "group": "Words, art and media",
+  "soc": "27-2011",
+  "score": 0.1309,
+  "bls": 0.0
+ },
+ {
+  "name": "Mechanical engineers",
+  "plural": "mechanical engineers",
+  "group": "Engineering and design",
+  "soc": "17-2141",
+  "score": 0.2573,
+  "bls": 11.2
+ },
+ {
+  "name": "Civil engineers",
+  "plural": "civil engineers",
+  "group": "Engineering and design",
+  "soc": "17-2051",
+  "score": 0.2054,
+  "bls": 6.4
+ },
+ {
+  "name": "Architects",
+  "plural": "architects",
+  "group": "Engineering and design",
+  "soc": "17-1011",
+  "score": 0.1749,
+  "bls": 4.3
+ },
+ {
+  "name": "Electricians",
+  "plural": "electricians",
+  "group": "Trades, transport and safety",
+  "soc": "47-2111",
+  "score": 0.1509,
+  "bls": 9.2
+ },
+ {
+  "name": "Plumbers",
+  "plural": "plumbers",
+  "group": "Trades, transport and safety",
+  "soc": "47-2152",
+  "score": 0.0743,
+  "bls": 6.8
+ },
+ {
+  "name": "Carpenters",
+  "plural": "carpenters",
+  "group": "Trades, transport and safety",
+  "soc": "47-2031",
+  "score": 0.0557,
+  "bls": 3.9
+ },
+ {
+  "name": "Construction laborers",
+  "plural": "construction laborers",
+  "group": "Trades, transport and safety",
+  "soc": "47-2061",
+  "score": 0.0301,
+  "bls": 7.3
+ },
+ {
+  "name": "Welders",
+  "plural": "welders",
+  "group": "Trades, transport and safety",
+  "soc": "51-4121",
+  "score": 0.0749,
+  "bls": 2.4
+ },
+ {
+  "name": "Car mechanics",
+  "plural": "car mechanics",
+  "group": "Trades, transport and safety",
+  "soc": "49-3023",
+  "score": 0.1243,
+  "bls": 5.0
+ },
+ {
+  "name": "Truck drivers",
+  "plural": "truck drivers",
+  "group": "Trades, transport and safety",
+  "soc": "53-3032",
+  "score": 0.138,
+  "bls": 3.8
+ },
+ {
+  "name": "Airline pilots",
+  "plural": "airline pilots",
+  "group": "Trades, transport and safety",
+  "soc": "53-2011",
+  "score": 0.0995,
+  "bls": 8.3
+ },
+ {
+  "name": "Police officers",
+  "plural": "police officers",
+  "group": "Trades, transport and safety",
+  "soc": "33-3051",
+  "score": 0.1434,
+  "bls": 3.5
+ },
+ {
+  "name": "Firefighters",
+  "plural": "firefighters",
+  "group": "Trades, transport and safety",
+  "soc": "33-2011",
+  "score": 0.0704,
+  "bls": 3.7
+ },
+ {
+  "name": "Restaurant cooks",
+  "plural": "restaurant cooks",
+  "group": "Food and personal service",
+  "soc": "35-2014",
+  "score": 0.1725,
+  "bls": 12.1
+ },
+ {
+  "name": "Waiters and waitresses",
+  "plural": "waiters and waitresses",
+  "group": "Food and personal service",
+  "soc": "35-3031",
+  "score": 0.2611,
+  "bls": 2.0
+ },
+ {
+  "name": "Hairdressers",
+  "plural": "hairdressers",
+  "group": "Food and personal service",
+  "soc": "39-5012",
+  "score": 0.0687,
+  "bls": 7.7
+ }
+]
