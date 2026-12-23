@@ -30,7 +30,7 @@ const p = (1 - c) / (1 - c0);                       // human effort per unit of 
 const humans = 100 * S * p / (1 + (S - 1) * p * p); // 100 = today's headcount
 ```
 
-`c` is the share of the job AI handles, `c0` that share today, `S` how many times more of the work the world would buy if it were nearly free. It is a toy: no wages, no new occupations, no cost of running the AI.
+`c` is the share of the job AI handles, `c0` that share today, `S` how many times more of the work the world would buy if it were nearly free. The square on `p` is an assumption: with a plain `p` the headcount never rises. It is a toy: no wages, no new occupations, no cost of running the AI.
 
 ## Sources
 

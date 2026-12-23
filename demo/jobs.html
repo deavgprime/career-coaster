@@ -15,65 +15,83 @@ h1 { font-size:16px; margin:0 0 6px; letter-spacing:-.01em; white-space:nowrap; 
 .pick label { color:var(--muted); font-size:13px; }
 .pick select { flex:1 1 140px; min-width:0; background:var(--panel); color:var(--text); border:1px solid var(--ai); border-radius:9px; padding:6px 10px; font:600 15px system-ui; }
 .pick .btn { padding:7px 12px; }
-svg { width:100%; height:auto; display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; touch-action:none; user-select:none; margin-top:6px; }
+svg { width:100%; height:auto; display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; touch-action:pan-y; user-select:none; -webkit-user-select:none; margin-top:6px; }
+svg.dice { width:14px; height:14px; display:inline-block; vertical-align:-2px; background:none; border:0; border-radius:0; margin:0; fill:currentColor; }
 .grid { stroke:var(--line); stroke-width:1; }
-.axis { fill:var(--muted); font-size:11px; font-family:ui-monospace,Menlo,monospace; }
-.handle { fill:var(--ai); stroke:#0A0C12; stroke-width:3; cursor:ns-resize; }
-.handle.pin { fill:#0A0C12; stroke:var(--ai); cursor:default; }
-.hit { fill:transparent; cursor:ns-resize; }
-.lab { font-size:12px; font-weight:700; }
+.axis { fill:var(--muted); font-size:var(--axis,11px); font-family:ui-monospace,Menlo,monospace; }
+.handle { fill:var(--ai); stroke:#0A0C12; stroke-width:3; }
+.handle.on { stroke:var(--text); }
+.handle.pin { fill:#0A0C12; stroke:var(--ai); }
+.hit { fill:transparent; cursor:ns-resize; touch-action:none; }
+.lab { font-size:var(--lab,12px); font-weight:700; paint-order:stroke; stroke:var(--panel); stroke-width:4px; stroke-linejoin:round; }
 .row { display:flex; align-items:center; gap:10px; margin-top:6px; }
 .row label { font-size:13px; color:var(--muted); white-space:nowrap; }
-.row .hint { font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:0 1 auto; }
+.app { flex-wrap:wrap; row-gap:4px; }
+.app .hint { font-size:12.5px; line-height:1.35; color:var(--muted); margin:0; flex:1 1 100%; }
+.presets { display:flex; gap:4px; }
+.presets button { background:transparent; color:var(--text); border:1px solid var(--line); border-radius:8px; min-width:40px; height:32px; padding:0 8px; font:700 13px system-ui; cursor:pointer; }
+.presets button[aria-pressed=true] { border-color:var(--ai); color:var(--ai); }
+:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
 .row label b { color:var(--text); }
-input[type=range] { flex:1 1 120px; min-width:90px; accent-color:var(--ai); margin:0; }
+input[type=range] { flex:1 1 120px; min-width:90px; accent-color:var(--ai); margin:0; height:32px; }
 .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:6px; }
 .tile { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:4px 10px; display:flex; align-items:baseline; justify-content:space-between; gap:6px; flex-wrap:wrap; }
 .tile .k { color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.05em; }
 .tile .v { font-size:17px; font-weight:800; font-variant-numeric:tabular-nums; }
-.verdict { margin-top:6px; padding:6px 12px; border-radius:10px; background:var(--panel); border:1px solid var(--line); font-weight:600; font-size:14px; line-height:1.3; height:50px; display:flex; align-items:center; overflow:hidden; }
+.verdict { margin-top:6px; padding:6px 12px; border-radius:10px; background:var(--panel); border:1px solid var(--line); font-weight:600; font-size:14px; line-height:1.3; min-height:50px; display:flex; align-items:center; }
 .verdict.match { border-color:var(--bls); box-shadow:0 0 0 3px #7CC4FF33; }
 .actions { display:flex; gap:8px; margin-top:6px; flex-wrap:wrap; align-items:center; }
 .btn { background:var(--ai); color:#1A1204; border:0; border-radius:9px; padding:7px 14px; font:700 14px system-ui; cursor:pointer; }
 .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
 .copybox { flex:1 1 100%; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px; font:12px ui-monospace,monospace; }
-.foot { color:var(--muted); font-size:10px; font-family:ui-monospace,Menlo,monospace; margin-left:auto; text-align:right; }
-@media (max-width:560px){ .tile .v{font-size:15px;} h1{font-size:14.5px;} .row .hint, .foot, .pick label, #rand span { display:none; } .verdict { font-size:13px; height:58px; } }
+.fine { font-size:13px; color:var(--muted); }
+.fine summary { cursor:pointer; padding:7px 4px; }
+.fine[open] { flex:1 1 100%; }
+.fine label { display:flex; align-items:center; gap:10px; color:var(--text); }
+.fine output { min-width:40px; text-align:right; font-weight:700; }
+@media (max-width:559px){ .app input { order:1; flex:1 1 100%; height:26px; } .app .hint { order:2; font-size:12px; } .presets { margin-left:auto; } .tile { min-width:0; } .tile { padding:4px 8px; } .tile .k{font-size:9.5px; letter-spacing:0;} .tile .v{font-size:15px;} h1{font-size:14.5px;} .pick label, #rand span { display:none; } .verdict { font-size:13px; } .btn { padding:7px 10px; font-size:13px; } .actions { gap:6px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Drag the orange dots. Watch the humans.</h1>
-  <div class="pick"><label for="jobs">Pick a job</label><select id="jobs"></select><button class="btn ghost" id="rand">🎲<span> Surprise me</span></button></div>
-  <svg id="chart" viewBox="0 0 720 360" aria-label="Interactive chart"></svg>
-  <div class="row">
+  <div class="pick"><label for="jobs">Pick a job</label><select id="jobs" aria-label="Pick a job"></select><button class="btn ghost" id="rand" aria-label="Surprise me with another job"><svg class="dice" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="5" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="11" cy="11" r="1.4"/></svg><span> Surprise me</span></button></div>
+  <svg id="chart" role="img" aria-label="Chart of the AI share of the job and the people needed, 2025 to 2045. Use Fine-tune to set the dots without dragging."><g id="gfx"></g><g id="hits"></g></svg>
+  <div class="row app">
     <label for="app">Appetite <b id="appv">4x</b></label>
-    <input id="app" type="range" min="1" max="15" step="0.5" value="4">
-    <span class="hint">how much more the world buys if this work gets nearly free</span>
+    <input id="app" type="range" min="1" max="14" step="0.5" value="4" aria-describedby="hint">
+    <div class="presets" id="presets" role="group" aria-label="Appetite presets"><button>1x</button><button>2x</button><button>4x</button><button>12x</button></div>
+    <p class="hint" id="hint"></p>
   </div>
   <div class="tiles">
-    <div class="tile"><div class="k">AI handles by 2045</div><div class="v" id="t1"></div></div>
-    <div class="tile"><div class="k">Humans peak</div><div class="v" id="t2"></div></div>
-    <div class="tile"><div class="k">Humans in 2045</div><div class="v" id="t3"></div></div>
+    <div class="tile"><div class="k">People peak</div><div class="v" id="t1"></div></div>
+    <div class="tile"><div class="k">People in 2045</div><div class="v" id="t2"></div></div>
+    <div class="tile"><div class="k">2035: you vs BLS</div><div class="v" id="t3"></div></div>
   </div>
-  <div class="verdict" id="verdict"></div>
+  <div class="verdict" id="verdict" role="status"></div>
   <div class="actions">
     <button class="btn" id="share">Copy my forecast</button>
-    <button class="btn ghost" id="reset">Reset</button>
-    <div class="foot">orange start: Microsoft AI score · ◆ BLS forecast 2035<br>green: toy model, 100 = today</div>
+    <button class="btn ghost" id="reset">Reset job</button>
+    <details class="fine"><summary>Fine-tune</summary><div id="fine"></div></details>
   </div>
 </div>
 <script>
 /*DATA*/
 const $ = s => document.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
-const NARROW = window.innerWidth < 560, W = NARROW ? 420 : 720, H = NARROW ? Math.round(420 * 200 / (window.innerWidth - 26)) : 236, L = NARROW ? 38 : 46, R = NARROW ? 34 : 46, T = 30, B = 30;
-const Y0 = 2025, Y1 = 2045, HY = [2030, 2035, 2040, 2045];
+const Y0 = 2025, Y1 = 2045, HY = [2030, 2035, 2040, 2045], T = 30, B = 30;
+let NARROW, W, H, L, R;
+function layout() {
+  NARROW = window.innerWidth < 560; W = NARROW ? 420 : 720; L = NARROW ? 48 : 50; R = NARROW ? 38 : 46;
+  H = NARROW ? Math.round(420 * 185 / (window.innerWidth - 26)) : 222;
+  const st = $('#chart').style; st.setProperty('--axis', NARROW ? '13px' : '11px'); st.setProperty('--lab', NARROW ? '13.5px' : '12px');
+}
 const x = y => L + (y - Y0) / (Y1 - Y0) * (W - L - R);
 const yc = c => T + (1 - c) * (H - T - B);
 const yi = i => T + (1 - Math.min(i, 200) / 200) * (H - T - B);
 let job = 0, S = 4;
-const state = JOBS.map(j => ({ h: HY.map((_, k) => Math.min(0.97, j.score + 0.1 * (k + 1))), S: 4 }));
+const fresh = j => ({ h: HY.map((_, k) => Math.min(1, Math.round(100 * (j.score + 0.1 * (k + 1))) / 100)), S: 4 });
+const state = JOBS.map(fresh);
 
 function cAt(year) {
   const xs = [Y0, ...HY], ys = [JOBS[job].score, ...state[job].h], n = xs.length;
@@ -85,15 +103,16 @@ function cAt(year) {
   return (2 * t3 - 3 * t2 + 1) * ys[k] + (t3 - 2 * t2 + t) * h * m[k] + (-2 * t3 + 3 * t2) * ys[k + 1] + (t3 - t2) * h * m[k + 1];
 }
 function humans(c) {
-  const p = (1 - Math.min(c, 0.995)) / (1 - JOBS[job].score);
+  const p = (1 - c) / (1 - JOBS[job].score);
   return 100 * S * p / (1 + (S - 1) * p * p);
 }
 function el(tag, attrs, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
 
 function draw() {
-  const svg = $('#chart'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.textContent = '';
+  const svg = $('#gfx'); $('#chart').setAttribute('viewBox', `0 0 ${W} ${H}`); svg.textContent = '';
+  const old = $('.copybox'); if (old) { old.remove(); $('#share').textContent = 'Copy my forecast'; }
   svg.append(el('text', { class: 'lab', x: L, y: 18, fill: '#FFB020' }, NARROW ? '● AI share of job' : '● share of the job AI handles'));
-  svg.append(el('text', { class: 'lab', x: W - R, y: 18, fill: '#63E2A7', 'text-anchor': 'end' }, NARROW ? 'people needed ●' : 'people still needed ●'));
+  svg.append(el('text', { class: 'lab', x: W - R, y: 18, fill: '#63E2A7', 'text-anchor': 'end' }, NARROW ? 'people per 100 now ●' : 'people needed, per 100 in 2025 ●'));
   for (let g = 0; g <= 4; g++) {
     const yy = T + g / 4 * (H - T - B);
     svg.append(el('line', { class: 'grid', x1: L, x2: W - R, y1: yy, y2: yy }));
@@ -106,39 +125,60 @@ function draw() {
   const hp = years.map((y, k) => `${x(y).toFixed(1)},${yi(hs[k]).toFixed(1)}`);
   svg.append(el('polygon', { points: `${x(Y0)},${H - B} ${hp.join(' ')} ${x(Y1)},${H - B}`, fill: '#63E2A7', opacity: .12 }));
   svg.append(el('polyline', { points: hp.join(' '), fill: 'none', stroke: '#63E2A7', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }));
-  svg.append(el('polyline', { points: years.map(y => `${x(y).toFixed(1)},${yc(cAt(y)).toFixed(1)}`).join(' '), fill: 'none', stroke: '#FFB020', 'stroke-width': 3, 'stroke-dasharray': '2 0' }));
-  const bls = 100 + JOBS[job].bls, bx = x(2035), by = yi(bls);
+  svg.append(el('polyline', { points: years.map(y => `${x(y).toFixed(1)},${yc(cAt(y)).toFixed(1)}`).join(' '), fill: 'none', stroke: '#FFB020', 'stroke-width': 3 }));
+  const bls = 100 + JOBS[job].bls, bx = x(2035), by = yi(bls), dy35 = yc(state[job].h[1]) - by;
   const at35 = humans(cAt(2035)), match = Math.abs(at35 - bls) <= 1.5;
-  svg.append(el('path', { d: `M${bx},${by - 9} L${bx + 9},${by} L${bx},${by + 9} L${bx - 9},${by} Z`, fill: match ? '#7CC4FF' : '#10141D', stroke: '#7CC4FF', 'stroke-width': 2.5 }));
-  svg.append(el('text', { class: 'lab', x: bx + 14, y: by - 10, fill: '#7CC4FF' }, `BLS ${JOBS[job].bls > 0 ? '+' : ''}${JOBS[job].bls}%`));
   svg.append(el('circle', { class: 'handle pin', cx: x(Y0), cy: yc(JOBS[job].score), r: 7 }));
-  svg.append(el('text', { class: 'lab', x: x(Y0) + 12, y: yc(JOBS[job].score) + 18, fill: '#FFB020' }, `start: Microsoft score ${JOBS[job].score.toFixed(2)}`));
+  const sy = yc(JOBS[job].score);
+  svg.append(el('text', { class: 'lab', x: x(Y0) + 12, y: sy + (sy > H - B - 26 ? -14 : 20), fill: '#FFB020' }, `Microsoft score ${JOBS[job].score.toFixed(2)}`));
   HY.forEach((y, k) => {
-    const c = state[job].h[k];
-    svg.append(el('circle', { class: 'handle', cx: x(y), cy: yc(c), r: NARROW ? 12 : 10, 'data-k': k }));
-    svg.append(el('rect', { class: 'hit', x: x(y) - 34, y: T, width: 68, height: H - T - B, 'data-k': k }));
+    const c = state[job].h[k], on = k === dragK;
+    svg.append(el('circle', { class: on ? 'handle on' : 'handle', cx: x(y), cy: yc(c), r: (NARROW ? 12 : 10) + (on ? 2 : 0) }));
+    hits[k].setAttribute('cx', x(y)); hits[k].setAttribute('cy', yc(c)); hits[k].setAttribute('r', 22 * unit());
+    ranges[k].value = Math.round(c * 100); outs[k].textContent = Math.round(c * 100) + '%';
   });
+  svg.append(el('path', { d: `M${bx},${by - 9} L${bx + 9},${by} L${bx},${by + 9} L${bx - 9},${by} Z`, fill: match ? '#7CC4FF' : '#10141D', stroke: '#7CC4FF', 'stroke-width': 2.5 }));
+  const up = dy35 > 0 || dy35 < -44;
+  svg.append(el('text', { class: 'lab', x: bx, y: by + (up ? -15 : 26), fill: '#7CC4FF', 'text-anchor': 'middle' }, `BLS ${signed(JOBS[job].bls)}%`));
+  if (dragK != null) { const c = state[job].h[dragK], hy = yc(c); svg.append(el('text', { class: 'lab', x: x(HY[dragK]) - 18, y: hy + 5, fill: '#FFB020', 'text-anchor': 'end' }, Math.round(c * 100) + '%')); }
   readout(years, hs, at35, bls, match);
 }
+const signed = v => (v > 0 ? '+' : '') + v;
+const unit = () => W / ($('#chart').getBoundingClientRect().width || W);
 
 function readout(years, hs, at35, bls, match) {
-  const j = JOBS[job], end = hs[hs.length - 1], cEnd = state[job].h[3];
+  const j = JOBS[job], cEnd = state[job].h[3], end = Math.round(hs[hs.length - 1]);
   let pk = 0; hs.forEach((v, k) => { if (v > hs[pk]) pk = k; });
-  $('#t1').textContent = Math.round(cEnd * 100) + '%';
-  $('#t2').textContent = hs[pk] > 101 ? `${Math.floor(years[pk])} · ${Math.round(hs[pk])}` : 'today';
-  $('#t3').textContent = Math.round(end) + ' / 100';
+  const peak = Math.round(hs[pk]), py = Math.round(years[pk]), you = Math.round(at35), gap = Math.round(at35 - bls);
+  $('#t1').textContent = peak > 100 ? `${py} · ${peak}` : 'today';
+  $('#t2').textContent = end + ' / 100';
+  $('#t3').textContent = `${you} vs ${Math.round(bls)}`;
   let v;
-  if (match) v = `◆ Your line passes through the BLS diamond. You and the Bureau agree on 2035.`;
-  else if (hs[pk] > 110 && end < hs[pk] - 15) v = `A boom, then a cliff: more jobs until ${Math.floor(years[pk])}, then the market stops growing and the AI doesn't.`;
-  else if (end >= 120) v = `Boom. The work got cheaper, the world ordered more, and it still needs people for the last ${Math.round((1 - cEnd) * 100)}%.`;
-  else if (end >= 95) v = `Steady. The job changes a lot more than the headcount does.`;
-  else if (end >= 60) v = `Shrinking. What's left is the ${Math.round((1 - cEnd) * 100)}% AI can't do, so that's the part worth being good at.`;
-  else v = `Rough. ${Math.round(100 - end)} of every 100 jobs gone, unless the world's appetite is bigger than you set it.`;
-  const ve = $('#verdict'); ve.textContent = v; ve.classList.toggle('match', match);
-  $('#appv').textContent = (S % 1 ? S.toFixed(1) : S) + 'x';
-  shareText = `My forecast for ${j.plural}: AI handles ${Math.round(cEnd * 100)}% of the job by 2045, appetite ${S}x. Humans ${hs[pk] > 101 ? `peak in ${Math.floor(years[pk])} at ${Math.round(hs[pk])}` : 'never go above today'} and end at ${Math.round(end)} per 100 today. (BLS says ${j.bls > 0 ? '+' : ''}${j.bls}% by 2035, I get ${Math.round(at35 - 100) >= 0 ? '+' : ''}${Math.round(at35 - 100)}%.)`;
+  if (dragK != null) {
+    const y = HY[dragK], n = Math.round(humans(state[job].h[dragK]));
+    v = `${y}: AI handles ${Math.round(state[job].h[dragK] * 100)}%, ${n} people per 100 in 2025.` + (y !== 2035 ? '' : match ? ' That matches BLS.' : ` You're ${Math.abs(gap)} ${gap > 0 ? 'above' : 'below'} BLS.`);
+  }
+  else if (match) v = '◆ You and the Bureau agree on 2035, give or take 1.5 points.';
+  else if (cEnd < j.score) v = `You have AI doing less of the job than in 2025. The model ends at ${end} people for every 100.`;
+  else if (peak > 110 && end < peak - 15) v = `A boom, then a drop: up to ${peak} around ${py}, down to ${end} by 2045. Buyers ran out before the AI did.`;
+  else if (end >= 110) v = `Growth: ${end} people in 2045 for every 100 in 2025. Cheaper work, more orders.`;
+  else if (end >= 90) v = `Roughly flat: ${end} people in 2045 for every 100 in 2025.`;
+  else v = `Shrinking: ${end} people in 2045 for every 100 in 2025. ${S < 14 ? 'A bigger appetite would soften that.' : ''}`;
+  const ve = $('#verdict'); if (ve.textContent !== v) ve.textContent = v; ve.classList.toggle('match', match);
+  const sx = S + 'x'; $('#appv').textContent = sx; $('#app').setAttribute('aria-valuetext', S + ' times');
+  $('#hint').textContent = S === 1 ? 'If this work were nearly free, buyers would order no more of it.' : `If this work were nearly free, buyers would order ${S} times as much.`;
+  document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', b.textContent === sx));
+  shareText = `My forecast for ${j.plural}: AI handles ${Math.round(cEnd * 100)}% of the job by 2045, appetite ${S}x. Humans ${peak > 100 ? `peak around ${py} at ${peak}` : 'never go above today'} and end at ${end} per 100 today. (BLS says ${signed(j.bls)}% by 2035, I get ${signed(Math.round(at35 - 100))}%.)`;
 }
-let shareText = '';
+let shareText = '', dragK = null, dragId = null, grab = 0;
+const hits = HY.map((_, k) => { const c = el('circle', { class: 'hit', 'data-k': k }); $('#hits').append(c); return c; });
+const ranges = [], outs = [];
+HY.forEach((y, k) => {
+  const l = document.createElement('label'), r = document.createElement('input'), o = document.createElement('output');
+  r.type = 'range'; r.min = 0; r.max = 100; r.setAttribute('aria-label', `AI share of the job in ${y}, percent`);
+  r.addEventListener('input', () => { state[job].h[k] = r.value / 100; draw(); });
+  l.append(y, r, o); $('#fine').append(l); ranges.push(r); outs.push(o);
+});
 
 function pick(i) {
   job = i; S = state[job].S; $('#app').value = S;
@@ -148,25 +188,39 @@ function pick(i) {
 { const sel = $('#jobs'); let og = null; JOBS.forEach((j, i) => { if (!og || og.label !== j.group) { og = document.createElement('optgroup'); og.label = j.group; sel.append(og); } const o = document.createElement('option'); o.value = i; o.textContent = j.name; og.append(o); }); sel.onchange = () => pick(+sel.value); }
 $('#rand').onclick = () => { let i; do { i = Math.floor(Math.random() * JOBS.length); } while (i === job); pick(i); };
 
-let dragK = null;
 const svg = $('#chart');
-function setFromEvent(e) {
-  const r = svg.getBoundingClientRect(), py = (e.clientY - r.top) / r.height * H;
-  let c = 1 - (py - T) / (H - T - B);
-  state[job].h[dragK] = Math.max(0, Math.min(0.99, c));
+const at = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
+function dragTo(e) {
+  const c = 1 - (at(e)[1] - grab - T) / (H - T - B);
+  state[job].h[dragK] = Math.round(100 * Math.max(0, Math.min(1, c))) / 100;
   draw();
 }
-svg.addEventListener('pointerdown', e => { const k = e.target.getAttribute && e.target.getAttribute('data-k'); if (k == null) return; dragK = +k; svg.setPointerCapture(e.pointerId); setFromEvent(e); e.preventDefault(); });
-svg.addEventListener('pointermove', e => { if (dragK != null) setFromEvent(e); });
-['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, () => { dragK = null; }));
-$('#app').addEventListener('input', e => { S = +e.target.value; state[job].S = S; draw(); });
-$('#reset').onclick = () => { state[job] = { h: HY.map((_, k) => Math.min(0.97, JOBS[job].score + 0.1 * (k + 1))), S: 4 }; pick(job); };
+svg.addEventListener('pointerdown', e => {
+  if (dragK != null || e.button) return;
+  const [px, py] = at(e); let k = e.target.getAttribute('data-k');
+  if (k != null) grab = py - yc(state[job].h[k]);
+  else {
+    if (e.pointerType !== 'mouse') return;
+    k = HY.findIndex(y => Math.abs(x(y) - px) < 34); if (k < 0) return;
+    grab = 0;
+  }
+  dragK = +k; dragId = e.pointerId; svg.setPointerCapture(dragId); dragTo(e); e.preventDefault();
+});
+svg.addEventListener('touchstart', e => { if (e.target.hasAttribute('data-k')) e.preventDefault(); }, { passive: false });
+svg.addEventListener('pointermove', e => { if (e.pointerId === dragId) dragTo(e); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => svg.addEventListener(t, e => { if (e.pointerId !== dragId) return; dragK = dragId = null; draw(); }));
+const setS = v => { S = state[job].S = v; $('#app').value = v; draw(); };
+$('#app').addEventListener('input', e => setS(+e.target.value));
+$('#presets').onclick = e => { if (e.target.tagName === 'BUTTON') setS(parseFloat(e.target.textContent)); };
+$('#reset').onclick = () => { state[job] = fresh(JOBS[job]); pick(job); };
+window.addEventListener('resize', () => { layout(); draw(); });
 $('#share').onclick = () => {
   const btn = $('#share');
-  const manual = () => { let i = $('.copybox'); if (!i) { i = document.createElement('input'); i.className = 'copybox'; i.readOnly = true; btn.parentNode.append(i); } i.value = shareText; i.select(); btn.textContent = 'Select and copy'; };
+  const manual = () => { let i = $('.copybox'); if (!i) { i = document.createElement('input'); i.className = 'copybox'; i.readOnly = true; i.setAttribute('aria-label', 'Your forecast, ready to copy'); btn.parentNode.append(i); } i.value = shareText; i.select(); btn.textContent = 'Select and copy'; };
   if (!navigator.clipboard) return manual();
   navigator.clipboard.writeText(shareText).then(() => { btn.textContent = 'Copied. Paste it in the comments'; setTimeout(() => btn.textContent = 'Copy my forecast', 2500); }, manual);
 };
+layout();
 pick(0);
 </script>
 </body>

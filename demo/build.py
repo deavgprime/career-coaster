@@ -14,7 +14,7 @@ SERIES = [
      "twist": "It rose in all but three of those years: 1994, 2020 and 2021.", "future": "",
      "src": OWID + " · UN World Population Prospects 2024"},
     {"short": "Extreme poverty", "q": "How much of the world lives in extreme poverty?", "what": "Share of people living on less than $3 a day (2021 prices)",
-     "unit": "%", "fmt": "dec", "min": 0, "max": 60, "tol": 33, "data": D["poverty"],
+     "unit": "%", "gapUnit": " points", "fmt": "dec", "min": 0, "max": 60, "tol": 33, "data": D["poverty"],
      "twist": "It fell by three quarters while the world added about 2.8 billion people.",
      "future": "The last stretch is the hardest one.", "src": OWID + " · World Bank Poverty and Inequality Platform"},
     {"short": "US work year", "q": "How many hours a year does an American worker put in?", "what": "Average annual hours per worker, United States",
@@ -22,7 +22,7 @@ SERIES = [
      "twist": "Nearly fifty years of computers and it barely moved. Germany cut about 480 hours over the same years.",
      "future": "This is the line AI is supposed to bend. Nearly fifty years of software didn't.", "src": OWID + " · Penn World Table"},
     {"short": "Life satisfaction", "q": "How happy do people say they are, out of 10?", "what": "World average self-rated life, 0 (worst) to 10 (best)",
-     "unit": "", "fmt": "dec", "min": 2, "max": 10, "tol": 1.5, "data": D["happy"],
+     "unit": "", "fmt": "dec2", "min": 0, "max": 10, "tol": 1.5, "data": D["happy"],
      "twist": "Longer lives, less poverty, and the self-rating hardly budges.",
      "future": "Of the four, this is the one I'd most like to see go up.", "src": OWID + " · World Happiness Report 2026"},
 ]
