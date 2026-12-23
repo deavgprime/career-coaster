@@ -32,13 +32,13 @@ h1:focus { outline:none; }
 #anchors { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
 #anchors label { color:var(--text); }
 #anchors input { width:100%; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px; font:15px system-ui; }
-@media (max-width:559px){ h1{font-size:15px;} .msg{font-size:12.5px; min-height:80px;} .foot{flex:1 1 100%; text-align:left;} .card{padding:8px;} .card table{font-size:13px;} }
 .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; }
 .card table { width:100%; border-collapse:collapse; font-size:14px; }
 .card td { padding:7px 4px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
 .card td:nth-child(n+2) { text-align:right; }
 .card th { text-align:right; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; padding:4px; }
 .card th:first-child { text-align:left; }
+@media (max-width:559px){ h1{font-size:15px;} .msg{font-size:12.5px; min-height:80px;} .foot{flex:1 1 100%; text-align:left;} .card{padding:8px;} .card table{font-size:13px;} }
 </style>
 </head>
 <body>
@@ -59,7 +59,7 @@ h1:focus { outline:none; }
   <div id="end" hidden>
     <div class="step">Your 2075</div>
     <h1 id="endh" tabindex="-1">Here's the world you drew.</h1>
-    <p class="sub">Nobody can mark this one. Come back in 50 years.</p>
+    <p class="sub">Nobody can mark this one. Come back in 2075.</p>
     <div class="card"><table id="sum"></table></div>
     <div class="actions">
       <button class="btn" id="share">Copy my 2075</button>
@@ -124,17 +124,17 @@ function draw() {
   const sx = x(drawFrom()), sy = yv(rm.get(drawFrom()));
   svg.append(el('circle', { cx: sx, cy: sy, r: 7, fill: '#0A0C12', stroke: phase ? '#63E2A7' : '#FFB020', 'stroke-width': 3 }));
   svg.append(el('text', { class: 'lab', x: sx + (phase ? -10 : 12), y: sy + (!phase && g.length > 1 && g[1][1] >= g[0][1] ? 26 : -12), fill: '#F1EDE4', 'text-anchor': phase ? 'end' : 'start' }, `${drawFrom()}: ${fmt(rm.get(drawFrom()))}${s.unit}`));
-  if (g.length === 1) svg.append(el('text', phase ? { class: 'lab', x: sx - 10, y: sy + 26, fill: '#FFB020', 'text-anchor': 'end' } : { class: 'lab', x: sx + 16, y: sy + 26, fill: '#FFB020' }, 'start here, drag right →'));
+  if (g.length === 1) svg.append(el('text', { class: 'lab', x: sx + 16, y: sy + 26, fill: '#FFB020' }, 'start here, drag right →'));
   const [ty, tv] = g[g.length - 1], tip = $('#tip');
   if (!revealed && g.length > 1) svg.append(el('circle', { cx: x(ty), cy: yv(tv), r: 7, fill: '#FFB020', stroke: '#0A0C12', 'stroke-width': 3 }));
   tip.setAttribute('cx', x(ty)); tip.setAttribute('cy', yv(tv)); tip.setAttribute('r', revealed ? 0 : 22 * unit());
 }
 const unit = () => W / (svg.getBoundingClientRect().width || W);
 
-let revealed = false, lastY = null, pid = null, start = null, anim = 0;
+let revealed = false, lastY = null, pid = null, start = null, anim = 0, grab = null, base = {};
 function setup() {
   const s = S();
-  guess = {}; revealed = false; revealT = 1; cancelAnimationFrame(anim); $('#clear').disabled = false; $('#clear').textContent = 'Clear'; $('.type').hidden = false;
+  guess = {}; base = {}; revealed = false; revealT = 1; cancelAnimationFrame(anim); $('#clear').disabled = false; $('#clear').textContent = 'Clear'; $('.type').hidden = false;
   $('#step').textContent = `Round ${r + 1} of ${SERIES.length} · ${phase === 0 ? 'Past' : 'Future'} · ${drawFrom()} to ${drawTo()}`;
   $('#q').textContent = phase === 0 ? s.q : `Now keep going. ${s.short}, out to 2075?`;
   $('#sub').textContent = phase === 0 ? s.what + '.' : `Green is what happened. Orange is yours.`;
@@ -157,10 +157,12 @@ function progress(yr) {
 }
 const at = e => { const b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; };
 function paint(e) {
-  const [px, py] = at(e), [a, z] = dom(), s = S();
+  let [px, py] = at(e); const [a, z] = dom(), s = S();
+  if (grab) { px -= grab.dx; py -= grab.dy; }
   let yr = Math.round(a + (px - L) / (W - L - R) * (z - a));
   if (px > x(drawTo()) - 10 * unit()) yr = drawTo();
   if (yr < drawFrom() - 1) return;
+  if (grab && grab.y < drawTo()) { if (lastY == null && yr <= grab.y) return; yr = Math.max(grab.y + 1, yr); }
   yr = Math.max(drawFrom() + 1, Math.min(drawTo(), yr));
   const v = Math.max(s.min, Math.min(s.max, s.max - (py - T) / (H - T - B) * (s.max - s.min)));
   let from = lastY;
@@ -171,12 +173,14 @@ function paint(e) {
   }
   const lo = Math.min(from, yr), hi = Math.max(from, yr), v0 = guess[from];
   for (let y = lo; y <= hi; y++) { if (y <= drawFrom()) continue; const t = hi === lo ? 1 : (y - from) / (yr - from); guess[y] = v0 + (v - v0) * t; }
-  lastY = yr;
-  progress(yr); draw();
+  lastY = yr; base = { ...guess };
+  progress(yr); fill(); draw();
 }
 svg.addEventListener('pointerdown', e => {
   if (revealed || pid != null || e.button) return;
-  pid = e.pointerId; lastY = null;
+  pid = e.pointerId; lastY = grab = null;
+  const f = frontier(), [px, py] = at(e), dx = px - x(f), dy = py - yv(guess[f] ?? real().get(f));
+  if (e.target.id === 'tip' || (e.pointerType !== 'mouse' && Math.hypot(dx, dy) < 34 * unit())) grab = { y: f, dx, dy };
   // A finger on the chart may be scrolling the page, so wait for a sideways move unless it is on the dot.
   start = e.pointerType === 'mouse' || e.target.id === 'tip' ? null : e.clientX;
   svg.setPointerCapture(pid); if (start == null && e.target.id !== 'tip') paint(e); e.preventDefault();
@@ -187,14 +191,21 @@ svg.addEventListener('pointermove', e => {
   if (start != null) { if (Math.abs(e.clientX - start) < 8) return; start = null; }
   paint(e);
 });
-['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => svg.addEventListener(t, e => { if (e.pointerId === pid) pid = lastY = start = null; }));
-$('#anchors').addEventListener('input', () => {
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => svg.addEventListener(t, e => { if (e.pointerId === pid) pid = lastY = start = grab = null; }));
+const boxes = () => [...$('#anchors').querySelectorAll('input')];
+const fill = skip => boxes().forEach(i => { const v = guess[i.dataset.y]; if (i !== skip) i.value = v == null ? '' : +v.toFixed({ int: 0, dec: 1, dec2: 2 }[S().fmt]); });
+$('#anchors').addEventListener('focusin', () => { base = { ...guess }; });
+$('#anchors').addEventListener('input', e => {
   if (revealed) return;
-  const s = S(), pts = [[drawFrom(), real().get(drawFrom())]];
-  for (const i of $('#anchors').querySelectorAll('input')) { if (i.value === '' || !i.validity.valid) break; pts.push([+i.dataset.y, +i.value]); }
-  guess = {};
-  for (let k = 1; k < pts.length; k++) { const [y0, v0] = pts[k - 1], [y1, v1] = pts[k]; for (let y = y0 + 1; y <= y1; y++) guess[y] = v0 + (v1 - v0) * (y - y0) / (y1 - y0); }
-  progress(); draw();
+  const i = e.target, s = S(), y = +i.dataset.y, v = +i.value;
+  guess = { ...base };
+  if (i.value === '' || v < s.min || v > s.max) { progress(); $('#msg').textContent = `${y} needs a number from ${s.min} to ${s.max}.`; fill(i); return draw(); }
+  const f = frontier(), ys = [drawFrom(), ...boxes().map(b => +b.dataset.y)], k = ys.indexOf(y);
+  const lo = f < y ? f : ys[k - 1], hi = f > y ? Math.min(ys[k + 1], f) : y;
+  const val = q => q === drawFrom() ? real().get(q) : base[q];
+  const join = (y0, v0, y1, v1) => { for (let q = y0 + 1; q <= y1; q++) guess[q] = v0 + (v1 - v0) * (q - y0) / (y1 - y0); };
+  join(lo, val(lo), y, v); if (hi > y) join(y, v, hi, val(hi));
+  progress(); fill(i); draw();
 });
 window.addEventListener('resize', () => { layout(); draw(); });
 
@@ -230,9 +241,9 @@ $('#go').onclick = () => {
     }
     return;
   }
-  if (phase === 0) { phase = 1; setup(); }
-  else if (r < SERIES.length - 1) { r++; phase = 0; setup(); }
-  else finish();
+  if (phase === 1 && r === SERIES.length - 1) return finish();
+  if (phase === 0) phase = 1; else { r++; phase = 0; }
+  setup(); $('#q').focus({ preventScroll: true });
 };
 $('#clear').onclick = () => { if (phase === 1 || !revealed) setup(); };
 
@@ -240,7 +251,7 @@ let shareText = '';
 function finish() {
   $('#game').hidden = true; $('#end').hidden = false; $('#endh').focus();
   const rows = SERIES.map((s, i) => { r = i; const d = s.data[s.data.length - 1]; return `<tr><td>${s.short}</td><td>${fmt(d[1])}${s.unit}</td><td>${fmt(results[i].err)}${gapUnit()}</td><td><b>${fmt(results[i].y2075)}${s.unit}</b></td></tr>`; });
-  $('#sum').innerHTML = '<tr><th>Measure</th><th>Latest</th><th>Off by</th><th>Your 2075</th></tr>' + rows.join('');
+  $('#sum').innerHTML = '<tr><th>Measure</th><th>Latest</th><th>Avg miss</th><th>Your 2075</th></tr>' + rows.join('');
   shareText = 'My 2075: ' + SERIES.map((s, i) => { r = i; return `${s.short.replace(/^[LE]/, c => c.toLowerCase())} ${fmt(results[i].y2075)}${s.unit}`; }).join(', ') + '.';
 }
 $('#share').onclick = () => {

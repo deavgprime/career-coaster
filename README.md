@@ -10,6 +10,8 @@ Data and two small interactive charts for a post about AI scores, job forecasts 
 | Path | What it is |
 |---|---|
 | `data/jobs.json` | 64 jobs: Microsoft AI applicability score and BLS projected change, 2025 to 2035 |
+| `data/all_jobs.csv` | All 784 occupations with both a score and a forecast, joined by SOC code |
+| `data/compare_all.py` | Builds that file from the BLS spreadsheet and prints the correlations |
 | `data/ms_scores.csv` | Microsoft's full score list, copied from their repo |
 | `data/owid.json` | Life expectancy (with the UN projection to 2075), extreme poverty, working hours, life satisfaction |
 | `demo/build.py` | Injects the data into the two pages and writes `demo/dist/` |
@@ -38,4 +40,4 @@ const humans = 100 * S * p / (1 + (S - 1) * p * p); // 100 = today's headcount
 - Employment projections: [BLS Table 1.2, 2025 to 2035](https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm).
 - Long-run series: [Our World in Data](https://ourworldindata.org) (UN World Population Prospects 2024, World Bank Poverty and Inequality Platform, Penn World Table, World Happiness Report), CC BY.
 
-The 64 jobs are hand-picked, so the correlation between score and forecast (-0.27) describes these 64 and nothing wider.
+The 64 jobs in the demo are hand-picked, and their correlation between score and forecast (-0.27) does not hold up: across all 784 matched occupations it is 0.01, or -0.25 weighted by employment.

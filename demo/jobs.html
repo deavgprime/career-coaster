@@ -49,7 +49,7 @@ input[type=range] { flex:1 1 120px; min-width:90px; accent-color:var(--ai); marg
 .fine[open] { flex:1 1 100%; }
 .fine label { display:flex; align-items:center; gap:10px; color:var(--text); }
 .fine output { min-width:40px; text-align:right; font-weight:700; }
-@media (max-width:559px){ .app input { order:1; flex:1 1 100%; height:26px; } .app .hint { order:2; font-size:12px; } .presets { margin-left:auto; } .tile { min-width:0; } .tile { padding:4px 8px; } .tile .k{font-size:9.5px; letter-spacing:0;} .tile .v{font-size:15px;} h1{font-size:14.5px;} .pick label, #rand span { display:none; } .verdict { font-size:13px; } .btn { padding:7px 10px; font-size:13px; } .actions { gap:6px; } }
+@media (max-width:559px){ .app input { order:1; flex:1 1 100%; height:26px; } .app .hint { order:2; font-size:12px; } .presets { margin-left:auto; } .tile { min-width:0; } .tile { padding:4px 8px; } .tile .k{font-size:9.5px; letter-spacing:0;} .tile .v{font-size:15px;} #t3{font-size:13px; letter-spacing:-.02em; white-space:nowrap;} h1{font-size:14.5px;} .pick label, #rand span { display:none; } .verdict { font-size:13px; } .btn { padding:7px 10px; font-size:13px; } .actions { gap:6px; } }
 </style>
 </head>
 <body>
@@ -112,7 +112,7 @@ function draw() {
   const svg = $('#gfx'); $('#chart').setAttribute('viewBox', `0 0 ${W} ${H}`); svg.textContent = '';
   const old = $('.copybox'); if (old) { old.remove(); $('#share').textContent = 'Copy my forecast'; }
   svg.append(el('text', { class: 'lab', x: L, y: 18, fill: '#FFB020' }, NARROW ? '● AI share of job' : '● share of the job AI handles'));
-  svg.append(el('text', { class: 'lab', x: W - R, y: 18, fill: '#63E2A7', 'text-anchor': 'end' }, NARROW ? 'people per 100 now ●' : 'people needed, per 100 in 2025 ●'));
+  svg.append(el('text', { class: 'lab', x: W - R, y: 18, fill: '#63E2A7', 'text-anchor': 'end' }, NARROW ? 'people per 100 in 2025 ●' : 'people needed, per 100 in 2025 ●'));
   for (let g = 0; g <= 4; g++) {
     const yy = T + g / 4 * (H - T - B);
     svg.append(el('line', { class: 'grid', x1: L, x2: W - R, y1: yy, y2: yy }));
@@ -130,7 +130,7 @@ function draw() {
   const at35 = humans(cAt(2035)), match = Math.abs(at35 - bls) <= 1.5;
   svg.append(el('circle', { class: 'handle pin', cx: x(Y0), cy: yc(JOBS[job].score), r: 7 }));
   const sy = yc(JOBS[job].score);
-  svg.append(el('text', { class: 'lab', x: x(Y0) + 12, y: sy + (sy > H - B - 26 ? -14 : 20), fill: '#FFB020' }, `Microsoft score ${JOBS[job].score.toFixed(2)}`));
+  svg.append(el('text', { class: 'lab', x: x(Y0) + 12, y: sy + (sy > H - B - 26 ? -14 : 20), fill: '#FFB020' }, `Assumed start ${Math.round(JOBS[job].score * 100)}%`));
   HY.forEach((y, k) => {
     const c = state[job].h[k], on = k === dragK;
     svg.append(el('circle', { class: on ? 'handle on' : 'handle', cx: x(y), cy: yc(c), r: (NARROW ? 12 : 10) + (on ? 2 : 0) }));
@@ -149,24 +149,25 @@ const unit = () => W / ($('#chart').getBoundingClientRect().width || W);
 function readout(years, hs, at35, bls, match) {
   const j = JOBS[job], cEnd = state[job].h[3], end = Math.round(hs[hs.length - 1]);
   let pk = 0; hs.forEach((v, k) => { if (v > hs[pk]) pk = k; });
-  const peak = Math.round(hs[pk]), py = Math.round(years[pk]), you = Math.round(at35), gap = Math.round(at35 - bls);
+  const peak = Math.round(hs[pk]), py = Math.round(years[pk]), gap = at35 - bls;
   $('#t1').textContent = peak > 100 ? `${py} · ${peak}` : 'today';
   $('#t2').textContent = end + ' / 100';
-  $('#t3').textContent = `${you} vs ${Math.round(bls)}`;
+  $('#t3').textContent = `${at35.toFixed(1)} vs ${bls.toFixed(1)}`;
   let v;
   if (dragK != null) {
     const y = HY[dragK], n = Math.round(humans(state[job].h[dragK]));
-    v = `${y}: AI handles ${Math.round(state[job].h[dragK] * 100)}%, ${n} people per 100 in 2025.` + (y !== 2035 ? '' : match ? ' That matches BLS.' : ` You're ${Math.abs(gap)} ${gap > 0 ? 'above' : 'below'} BLS.`);
+    v = `${y}: AI handles ${Math.round(state[job].h[dragK] * 100)}%, ${n} people per 100 in 2025.` + (y !== 2035 ? '' : match ? ' That matches BLS.' : ` You're ${Math.abs(gap).toFixed(1)} ${gap > 0 ? 'above' : 'below'} BLS.`);
   }
-  else if (match) v = '◆ You and the Bureau agree on 2035, give or take 1.5 points.';
+  else if (cEnd === 1) v = 'At 100% AI by 2045, this model needs no people, whatever the appetite.';
   else if (cEnd < j.score) v = `You have AI doing less of the job than in 2025. The model ends at ${end} people for every 100.`;
   else if (peak > 110 && end < peak - 15) v = `A boom, then a drop: up to ${peak} around ${py}, down to ${end} by 2045. Buyers ran out before the AI did.`;
   else if (end >= 110) v = `Growth: ${end} people in 2045 for every 100 in 2025. Cheaper work, more orders.`;
   else if (end >= 90) v = `Roughly flat: ${end} people in 2045 for every 100 in 2025.`;
   else v = `Shrinking: ${end} people in 2045 for every 100 in 2025. ${S < 14 ? 'A bigger appetite would soften that.' : ''}`;
+  if (match && dragK == null) v = v.trim() + ' ◆ Your 2035 matches BLS within 1.5 points.';
   const ve = $('#verdict'); if (ve.textContent !== v) ve.textContent = v; ve.classList.toggle('match', match);
   const sx = S + 'x'; $('#appv').textContent = sx; $('#app').setAttribute('aria-valuetext', S + ' times');
-  $('#hint').textContent = S === 1 ? 'If this work were nearly free, buyers would order no more of it.' : `If this work were nearly free, buyers would order ${S} times as much.`;
+  $('#hint').textContent = S === 1 ? 'If this work were nearly free, buyers would order the same amount as today.' : `If this work were nearly free, buyers would order ${S} times as much.`;
   document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', b.textContent === sx));
   shareText = `My forecast for ${j.plural}: AI handles ${Math.round(cEnd * 100)}% of the job by 2045, appetite ${S}x. Humans ${peak > 100 ? `peak around ${py} at ${peak}` : 'never go above today'} and end at ${end} per 100 today. (BLS says ${signed(j.bls)}% by 2035, I get ${signed(Math.round(at35 - 100))}%.)`;
 }
